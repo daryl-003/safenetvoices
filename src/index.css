@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 225 25% 6%;
+    --foreground: 210 20% 96%;
+
+    --card: 225 22% 10%;
+    --card-foreground: 210 20% 96%;
+
+    --popover: 225 22% 10%;
+    --popover-foreground: 210 20% 96%;
+
+    --primary: 210 100% 56%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 225 18% 14%;
+    --secondary-foreground: 210 20% 90%;
+
+    --muted: 225 16% 13%;
+    --muted-foreground: 220 12% 52%;
+
+    --accent: 38 92% 55%;
+    --accent-foreground: 225 25% 6%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 225 16% 16%;
+    --input: 225 16% 18%;
+    --ring: 210 100% 56%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 225 22% 8%;
+    --sidebar-foreground: 210 20% 96%;
+    --sidebar-primary: 210 100% 56%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 225 16% 13%;
+    --sidebar-accent-foreground: 210 20% 96%;
+    --sidebar-border: 225 16% 16%;
+    --sidebar-ring: 210 100% 56%;
+
+    --cyber-glow: 0 0 20px hsl(210 100% 56% / 0.3);
+    --gold-glow: 0 0 20px hsl(38 92% 55% / 0.3);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+}
+
+@layer utilities {
+  .text-glow {
+    text-shadow: 0 0 10px hsl(210 100% 56% / 0.5), 0 0 30px hsl(210 100% 56% / 0.2);
+  }
+
+  .text-glow-gold {
+    text-shadow: 0 0 10px hsl(38 92% 55% / 0.5), 0 0 30px hsl(38 92% 55% / 0.2);
+  }
+
+  .card-glow {
+    box-shadow: 0 0 0 1px hsl(210 100% 56% / 0.08), 0 4px 20px hsl(210 100% 56% / 0.04);
+  }
+
+  .card-glow:hover {
+    box-shadow: 0 0 0 1px hsl(210 100% 56% / 0.2), 0 4px 30px hsl(210 100% 56% / 0.08);
+  }
+
+  .gradient-cyber {
+    background: linear-gradient(135deg, hsl(210 100% 56%), hsl(230 80% 55%));
+  }
+
+  .gradient-gold {
+    background: linear-gradient(135deg, hsl(38 92% 55%), hsl(28 85% 45%));
+  }
+
+  .bg-grid {
+    background-image: 
+      linear-gradient(hsl(210 100% 56% / 0.02) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(210 100% 56% / 0.02) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+}
