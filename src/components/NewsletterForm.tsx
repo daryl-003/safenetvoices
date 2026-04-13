@@ -1,11 +1,11 @@
-import { useState } from "react";
+import { useState, forwardRef } from "react";
 import { Mail, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { toast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 
-export default function NewsletterForm() {
+const NewsletterForm = forwardRef<HTMLElement, object>(function NewsletterForm(_props, ref) {
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -31,7 +31,7 @@ export default function NewsletterForm() {
   };
 
   return (
-    <section className="py-16 bg-card border-y border-border">
+    <section ref={ref} className="py-16 bg-card border-y border-border">
       <div className="container mx-auto px-4 text-center max-w-xl">
         <Mail className="w-10 h-10 text-primary mx-auto mb-4" />
         <h2 className="font-heading text-2xl font-bold text-foreground mb-2">Stay Cyber Safe</h2>
@@ -54,4 +54,6 @@ export default function NewsletterForm() {
       </div>
     </section>
   );
-}
+});
+
+export default NewsletterForm;

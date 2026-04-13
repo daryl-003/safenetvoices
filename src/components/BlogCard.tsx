@@ -1,3 +1,4 @@
+import { forwardRef } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Calendar, User, ArrowRight, PlayCircle } from "lucide-react";
@@ -8,7 +9,7 @@ interface BlogCardProps {
   index: number;
 }
 
-export default function BlogCard({ post, index }: BlogCardProps) {
+const BlogCard = forwardRef<HTMLDivElement, BlogCardProps>(function BlogCard({ post, index }, ref) {
   const categoryColors: Record<string, string> = {
     news: "bg-accent/20 text-accent",
     blog: "bg-primary/20 text-primary",
@@ -19,6 +20,7 @@ export default function BlogCard({ post, index }: BlogCardProps) {
 
   return (
     <motion.div
+      ref={ref}
       initial={{ opacity: 0, y: 30 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.1 }}
@@ -64,4 +66,6 @@ export default function BlogCard({ post, index }: BlogCardProps) {
       </Link>
     </motion.div>
   );
-}
+});
+
+export default BlogCard;

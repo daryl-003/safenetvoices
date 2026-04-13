@@ -1,13 +1,47 @@
 import { useParams, Link } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { useEffect, useState, forwardRef } from "react";
 import { motion } from "framer-motion";
-import { ArrowLeft, Calendar, User, Tag } from "lucide-react";
+import { ArrowLeft, Calendar, User, Tag, ExternalLink } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import Layout from "@/components/Layout";
 import NewsletterForm from "@/components/NewsletterForm";
 import BlogCard from "@/components/BlogCard";
 import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
+
+function extractYouTubeId(url: string): string | null {
+  const patterns = [
+    /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/v\/|youtube\.com\/shorts\/)([a-zA-Z0-9_-]{11})/,
+  ];
+  for (const p of patterns) {
+    const m = url.match(p);
+    if (m) return m[1];
+  }
+  return null;
+}
+
+const VideoEmbed = forwardRef<HTMLDivElement, { url: string }>(function VideoEmbed({ url }, ref) {
+  const ytId = extractYouTubeId(url);
+  if (ytId) {
+    return (
+      <div ref={ref} className="rounded-xl overflow-hidden border border-border mb-8 aspect-video">
+        <iframe
+          src={`https://www.youtube.com/embed/${ytId}`}
+          title="Video"
+          className="w-full h-full"
+          allowFullScreen
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        />
+      </div>
+    );
+  }
+  // For other URLs, try iframe embed
+  return (
+    <div ref={ref} className="rounded-xl overflow-hidden border border-border mb-8 aspect-video">
+      <iframe src={url} title="Video" className="w-full h-full" allowFullScreen />
+    </div>
+  );
+});
 
 export default function BlogPost() {
   const { id } = useParams();
@@ -56,12 +90,7 @@ export default function BlogPost() {
               </div>
             )}
 
-            {post.video_url && (
-              <div className="rounded-xl overflow-hidden border border-border mb-8 aspect-video">
-                <iframe src={post.video_url} title={post.title} className="w-full h-full" allowFullScreen
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" />
-              </div>
-            )}
+            {post.video_url && <VideoEmbed url={post.video_url} />}
 
             <div className="flex flex-wrap items-center gap-3 mb-4 text-sm text-muted-foreground">
               <span className="flex items-center gap-1"><User className="w-4 h-4" />{post.author}</span>
@@ -82,7 +111,22 @@ export default function BlogPost() {
             )}
 
             <div className="prose prose-invert prose-sm max-w-none text-muted-foreground [&_h2]:text-foreground [&_h2]:font-heading [&_h2]:font-bold [&_h3]:text-foreground [&_h3]:font-heading [&_strong]:text-foreground [&_li]:marker:text-primary">
-              <ReactMarkdown>{post.content}</ReactMarkdown>
+              <div>
+              <ReactMarkdown
+                components={{
+                  a: ({ href, children }) => {
+                    if (href && extractYouTubeId(href)) {
+                      return <VideoEmbed url={href} />;
+                    }
+                    return (
+                      <a href={href} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline inline-flex items-center gap-1">
+                        {children} <ExternalLink className="w-3 h-3 inline" />
+                      </a>
+                    );
+                  },
+                }}
+              >{post.content}</ReactMarkdown>
+              </div>
             </div>
           </motion.div>
         </div>

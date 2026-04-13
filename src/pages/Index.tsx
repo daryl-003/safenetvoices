@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { Shield, Film, Mic, Users, ChevronRight, PlayCircle } from "lucide-react";
+import { Shield, Film, Mic, Users, ChevronRight, PlayCircle, TrendingUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Layout from "@/components/Layout";
 import BlogCard from "@/components/BlogCard";
@@ -91,8 +91,9 @@ export default function Index() {
         <section className="py-16">
           <div className="container mx-auto px-4">
             <div className="flex items-center justify-between mb-8">
-              <h2 className="font-heading text-2xl md:text-3xl font-bold text-foreground">
-                Latest <span className="text-primary">Content</span>
+              <h2 className="font-heading text-2xl md:text-3xl font-bold text-foreground flex items-center gap-2">
+                <TrendingUp className="w-6 h-6 text-primary" />
+                Trending <span className="text-primary">Now</span>
               </h2>
               <Link to="/blog" className="text-sm text-primary hover:underline flex items-center gap-1">
                 View All <ChevronRight className="w-4 h-4" />

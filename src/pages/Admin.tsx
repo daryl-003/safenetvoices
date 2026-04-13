@@ -387,8 +387,9 @@ export default function Admin() {
                         <label className="text-sm font-medium text-foreground flex items-center gap-2">
                           <Upload className="w-4 h-4 text-accent" /> Video
                         </label>
-                        <Input placeholder="Embed URL (optional)" value={editingPost.video_url || ""}
+                        <Input placeholder="YouTube URL or any video embed URL" value={editingPost.video_url || ""}
                           onChange={e => setEditingPost({ ...editingPost, video_url: e.target.value })} className="bg-secondary border-border" />
+                        <p className="text-[10px] text-muted-foreground">Paste a YouTube link (e.g. https://youtube.com/watch?v=...) or embed URL</p>
                         <input type="file" accept="video/*" onChange={e => setPostVideoFile(e.target.files?.[0] || null)}
                           className="text-sm text-muted-foreground file:mr-3 file:rounded-md file:border-0 file:bg-accent/10 file:px-3 file:py-1.5 file:text-sm file:font-medium file:text-accent hover:file:bg-accent/20" />
                       </div>

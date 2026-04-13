@@ -1,4 +1,5 @@
 import { useState, useMemo, useEffect } from "react";
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Search, SlidersHorizontal, Clock, TrendingUp } from "lucide-react";
 import Layout from "@/components/Layout";
@@ -78,7 +79,7 @@ export default function Blog() {
 
           {featuredPost && (
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mb-12 max-w-4xl mx-auto">
-              <a href={`/blog/${featuredPost.id}`} className="group block rounded-xl overflow-hidden bg-card border border-border card-glow transition-all hover:-translate-y-1">
+              <Link to={`/blog/${featuredPost.id}`} className="group block rounded-xl overflow-hidden bg-card border border-border card-glow transition-all hover:-translate-y-1">
                 <div className="grid md:grid-cols-2">
                   <div className="aspect-video md:aspect-auto overflow-hidden">
                     {featuredPost.image_url ? (
@@ -94,7 +95,7 @@ export default function Blog() {
                     <span className="text-xs text-muted-foreground">{featuredPost.author} · {new Date(featuredPost.created_at).toLocaleDateString()}</span>
                   </div>
                 </div>
-              </a>
+              </Link>
             </motion.div>
           )}
 
